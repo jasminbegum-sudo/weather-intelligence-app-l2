@@ -1,0 +1,112 @@
+export interface GeocodingResult {
+  id: number;
+  name: string;
+  latitude: number;
+  longitude: number;
+  elevation?: number;
+  feature_code?: string;
+  country_code?: string;
+  country?: string;
+  admin1?: string;
+  admin2?: string;
+  timezone?: string;
+  population?: number;
+}
+
+export interface OpenMeteoGeocodingResponse {
+  results?: GeocodingResult[];
+  generationtime_ms?: number;
+}
+
+export interface CurrentWeatherUnits {
+  time: string;
+  interval: string;
+  temperature_2m: string;
+  relative_humidity_2m: string;
+  apparent_temperature: string;
+  is_day: string;
+  precipitation: string;
+  weather_code: string;
+  surface_pressure: string;
+  wind_speed_10m: string;
+  wind_direction_10m: string;
+  uv_index: string;
+}
+
+export interface CurrentWeatherData {
+  time: string;
+  interval: number;
+  temperature_2m: number;
+  relative_humidity_2m: number;
+  apparent_temperature: number;
+  is_day: number;
+  precipitation: number;
+  weather_code: number;
+  surface_pressure: number;
+  wind_speed_10m: number;
+  wind_direction_10m: number;
+  uv_index: number;
+}
+
+export interface HourlyWeatherData {
+  time: string[];
+  temperature_2m: number[];
+  relative_humidity_2m?: number[];
+  precipitation_probability: number[];
+  weather_code: number[];
+  uv_index?: number[];
+}
+
+export interface DailyWeatherData {
+  time: string[];
+  weather_code: number[];
+  temperature_2m_max: number[];
+  temperature_2m_min: number[];
+  sunrise: string[];
+  sunset: string[];
+  uv_index_max: number[];
+  precipitation_sum: number[];
+  precipitation_probability_max?: number[];
+  wind_speed_10m_max: number[];
+}
+
+export interface OpenMeteoForecastResponse {
+  latitude: number;
+  longitude: number;
+  generationtime_ms: number;
+  utc_offset_seconds: number;
+  timezone: string;
+  timezone_abbreviation: string;
+  elevation: number;
+  current_units?: CurrentWeatherUnits;
+  current: CurrentWeatherData;
+  hourly: HourlyWeatherData;
+  daily: DailyWeatherData;
+}
+
+export type TemperatureUnit = 'celsius' | 'fahrenheit';
+
+export interface WeatherConditionInfo {
+  code: number;
+  label: string;
+  description: string;
+  iconName: string; // Lucide icon name identifier
+  category: 'clear' | 'cloudy' | 'fog' | 'drizzle' | 'rain' | 'snow' | 'thunderstorm';
+}
+
+export interface RecommendationItem {
+  id: string;
+  category: 'clothing' | 'outdoors' | 'travel' | 'health';
+  title: string;
+  description: string;
+  iconName: string;
+  type: 'info' | 'warning' | 'success' | 'alert';
+}
+
+export interface SelectedLocation {
+  name: string;
+  country?: string;
+  admin1?: string;
+  latitude: number;
+  longitude: number;
+}

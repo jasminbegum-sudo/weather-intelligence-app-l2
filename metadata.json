@@ -1,0 +1,6 @@
+{
+  "name": "Weather Intelligence App",
+  "description": "Smart weather forecast and actionable planning recommendations powered by Open-Meteo",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
